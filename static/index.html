@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>房德客 - AI 室内家装全景图</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body id="page-top">
+        <!-- 导航栏-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="#page-top"><img src="assets/img/navbar-logo.svg" alt="..." style="height: 40px;" /></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="#home">首页</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#services">创作</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#portfolio">精选</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#team">团队</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- 封面 -->
+        <header class="masthead" id="home">
+            <div class="container">
+                <div class="masthead-subheading">AI 360° 室内装修全景图创作</div>
+                <div class="masthead-heading text-uppercase">房德客</div>
+                <a class="btn btn-primary btn-xl text-uppercase" href="#services">开启创作之旅</a>
+            </div>
+        </header>
+        <!-- 生图模块 -->
+        <section class="page-section bg-light" id="services">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">创作全景图</h2>
+                    <h3 class="section-subheading text-muted">输入想要的房间风格，生成沉浸式室内全景效果，让创意和空间体验自然衔接。</h3>
+                </div>
+                <div class="creation-studio mt-4">
+                    <div class="creation-panel creation-form-panel">
+                        <div class="creation-panel-header">
+                            <span class="creation-eyebrow">Creative Brief</span>
+                            <h4 class="creation-panel-title">定义你的空间气质</h4>
+                            <p class="creation-panel-copy">用更具体的材质、光线、配色和房间功能描述，能得到更稳定的全景画面。</p>
+                        </div>
+
+                        <div class="creation-quick-tags">
+                            <span class="creation-tag">现代客厅</span>
+                            <span class="creation-tag">中古卧室</span>
+                            <span class="creation-tag">奶油风餐厅</span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="creation-label" for="prompt">场景描述</label>
+                            <textarea class="form-control long-input" id="prompt" placeholder="输入想要的房间或场景描述&#10例如：明亮的客厅，木质地板，现代风格，落地窗与暖色灯带"></textarea>
+                        </div>
+
+                        <div class="creation-field-grid">
+                            <div class="creation-field">
+                                <label class="creation-label" for="width">宽度</label>
+                                <input class="form-control small-input" id="width" type="number" placeholder="宽度" value="1024" />
+                            </div>
+                            <div class="creation-field">
+                                <label class="creation-label" for="height">高度</label>
+                                <input class="form-control small-input" id="height" type="number" placeholder="高度" value="512" />
+                            </div>
+                        </div>
+                        <div id="size-tip" class="creation-size-tip text-muted" style="display:none;">
+                            推荐使用 2:1 比例，且总像素需介于 512×512 和 2048×2048 之间
+                        </div>
+
+                        <details class="creation-details mt-4">
+                            <summary>高级参数</summary>
+                            <div class="mt-3 d-grid gap-3">
+                                <div class="creation-field">
+                                    <label class="creation-label" for="model">模型</label>
+                                    <select class="form-control" id="model">
+                                        <option value="qwen-image-2.0">qwen-image-2.0</option>
+                                        <option value="qwen-image-2.0-pro">qwen-image-2.0-pro</option>
+                                    </select>
+                                </div>
+                                <div class="creation-field">
+                                    <label class="creation-label" for="negativePrompt">负向提示词</label>
+                                    <textarea class="form-control" id="negativePrompt" rows="3" placeholder="例如：模糊、低质量、家具重复、透视畸变"></textarea>
+                                </div>
+                                <div class="creation-advanced-grid">
+                                    <div class="creation-field">
+                                        <label class="creation-label" for="seed">Seed</label>
+                                        <input class="form-control small-input" id="seed" type="number" placeholder="可选" min="0" max="2147483647" />
+                                    </div>
+                                    <div class="creation-field">
+                                        <label class="creation-label" for="promptExtend">提示词扩写</label>
+                                        <select class="form-control small-input" id="promptExtend">
+                                            <option value="true">开启</option>
+                                            <option value="false">关闭</option>
+                                        </select>
+                                    </div>
+                                    <div class="creation-field">
+                                        <label class="creation-label" for="watermark">图片水印</label>
+                                        <select class="form-control small-input" id="watermark">
+                                            <option value="false">关闭</option>
+                                            <option value="true">开启</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="creation-guidance">
+                            <div class="left-hint">提示：优先描述空间类型、风格、主材质和光照氛围。</div>
+                            <button class="btn btn-primary start-btn" id="generateBtn" type="button">开始创作</button>
+                        </div>
+                    </div>
+
+                    <div class="creation-panel creation-preview-panel">
+                        <div class="creation-preview-topbar">
+                            <div>
+                                <span class="creation-eyebrow">Panorama Preview</span>
+                                <h4 class="creation-panel-title">实时查看生成结果</h4>
+                            </div>
+                            <div class="creation-status-chip" id="generationStatus">等待生成</div>
+                        </div>
+
+                        <div class="output-box mb-2" id="generationOutput">
+                            <div class="output-placeholder-card" id="outputPlaceholder">
+                                <div class="output-placeholder-icon"><i class="fas fa-couch"></i></div>
+                                <div class="output-placeholder-title">这里显示生成的图片</div>
+                                <div class="output-placeholder-copy">生成完成后，你可以直接查看大图或切换到全景播放器预览空间沉浸感。</div>
+                            </div>
+                            <img id="generatedImage" alt="生成结果预览" hidden />
+                        </div>
+
+                        <div class="btn-container">
+                            <button class="btn btn-primary" id="viewLargeBtn" type="button" disabled>查看大图</button>
+                            <button class="btn btn-success" id="previewPanoramaBtn" type="button" disabled>全景播放器</button>
+                        </div>
+
+                        <div class="panorama-preview-panel" id="generationPanoramaPanel" hidden>
+                            <div class="panorama-preview-header">全景播放器预览</div>
+                            <div class="panorama-preview-tip">按住并拖动即可变换视角，滚轮可缩放。</div>
+                            <div class="panorama-viewer generation-panorama-viewer" id="generationPanoramaViewer"></div>
+                        </div>
+
+                        <div class="creation-result-meta text-muted mt-3" id="generationMeta"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分割条 -->
+        <hr class="section-divider">
+
+        <!-- 作品精选 -->
+        <section class="page-section bg-light" id="portfolio">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">作品精选</h2>
+                    <h3 class="section-subheading text-muted">探索我们精心挑选的室内装修作品，感受创意与美感的碰撞。</h3>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <!-- Portfolio item 1-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal1">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/1.png" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">北欧风客厅</div>
+                                <div class="portfolio-caption-subheading text-muted">原木白墙，光影流转</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <!-- Portfolio item 2-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal2">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/2.png" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">新中式起居室</div>
+                                <div class="portfolio-caption-subheading text-muted">典雅含蓄，禅意雅韵</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4">
+                        <!-- Portfolio item 3-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal3">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/3.png" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">孟菲斯卫浴</div>
+                                <div class="portfolio-caption-subheading text-muted">色彩跳跃，趣味非凡</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
+                        <!-- Portfolio item 4-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal4">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/4.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Lines</div>
+                                <div class="portfolio-caption-subheading text-muted">Branding</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 mb-4 mb-sm-0">
+                        <!-- Portfolio item 5-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal5">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/5.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Southwest</div>
+                                <div class="portfolio-caption-subheading text-muted">Website Design</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <!-- Portfolio item 6-->
+                        <div class="portfolio-item">
+                            <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal6">
+                                <div class="portfolio-hover">
+                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
+                                </div>
+                                <img class="img-fluid" src="assets/img/portfolio/6.jpg" alt="..." />
+                            </a>
+                            <div class="portfolio-caption">
+                                <div class="portfolio-caption-heading">Window</div>
+                                <div class="portfolio-caption-subheading text-muted">Photography</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About-->
+        <!--<section class="page-section" id="about">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">About</h2>
+                    <h3 class="section-subheading text-muted">Lorem ipsum dolor sit amet consectetur.</h3>
+                </div>
+                <ul class="timeline">
+                    <li>
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/1.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>2009-2011</h4>
+                                <h4 class="subheading">Our Humble Beginnings</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut voluptatum eius sapiente, totam reiciendis temporibus qui quibusdam, recusandae sit vero unde, sed, incidunt et ea quo dolore laudantium consectetur!</p></div>
+                        </div>
+                    </li>
+                    <li class="timeline-inverted">
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/2.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>March 2011</h4>
+                                <h4 class="subheading">An Agency is Born</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut voluptatum eius sapiente, totam reiciendis temporibus qui quibusdam, recusandae sit vero unde, sed, incidunt et ea quo dolore laudantium consectetur!</p></div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/3.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>December 2015</h4>
+                                <h4 class="subheading">Transition to Full Service</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut voluptatum eius sapiente, totam reiciendis temporibus qui quibusdam, recusandae sit vero unde, sed, incidunt et ea quo dolore laudantium consectetur!</p></div>
+                        </div>
+                    </li>
+                    <li class="timeline-inverted">
+                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/4.jpg" alt="..." /></div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>July 2020</h4>
+                                <h4 class="subheading">Phase Two Expansion</h4>
+                            </div>
+                            <div class="timeline-body"><p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt ut voluptatum eius sapiente, totam reiciendis temporibus qui quibusdam, recusandae sit vero unde, sed, incidunt et ea quo dolore laudantium consectetur!</p></div>
+                        </div>
+                    </li>
+                    <li class="timeline-inverted">
+                        <div class="timeline-image">
+                            <h4>
+                                Be Part
+                                <br />
+                                Of Our
+                                <br />
+                                Story!
+                            </h4>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section> -->
+        <!-- 创作团队 -->
+<section class="page-section bg-light" id="team">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-heading text-uppercase">创作团队</h2>
+            <h3 class="section-subheading text-muted">我们是一群热爱 AI 的小伙伴，喜欢把创意和技术混在一起玩出新花样。未来想让 AI 更聪明，也希望把创意和商业结合，做点有趣又有用的事情。</h3>
+        </div>
+        <!-- 第一行：4 人 -->
+        <div class="row">
+            <div class="col-lg-3 col-sm-6">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/1.jpg" alt="成员1">
+                    <h4>陈思远</h4>
+                    <p class="text-muted">首席技术官</p>
+                    <!-- 社交按钮 -->
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/2.jpg" alt="成员2">
+                    <h4>夏陆涛</h4>
+                    <p class="text-muted">技术主管</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/3.jpg" alt="成员3">
+                    <h4>杨树</h4>
+                    <p class="text-muted">算法工程师</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/4.jpg" alt="成员4">
+                    <h4>李健坤</h4>
+                    <p class="text-muted">全栈工程师</p>
+                </div>
+            </div>
+        </div>
+        <!-- 第二行：3 人 -->
+        <div class="row mt-4">
+            <div class="col-lg-4 col-sm-6 mx-auto">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/5.jpg" alt="成员5">
+                    <h4>陈亦心</h4>
+                    <p class="text-muted">运营总监</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6 mx-auto">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/6.jpg" alt="成员6">
+                    <h4>周雅囡</h4>
+                    <p class="text-muted">市场分析师</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-6 mx-auto">
+                <div class="team-member">
+                    <img class="mx-auto rounded-circle" src="assets/img/team/7.jpg" alt="成员7">
+                    <h4>沈韵怡</h4>
+                    <p class="text-muted">财务总监</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <!-- 合作者，谷歌等四个图标，未来可考虑换成自己的合作者 -->
+       <!-- <div class="py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-3 col-sm-6 my-3">
+                        <a href="#!"><img class="img-fluid img-brand d-block mx-auto" src="assets/img/logos/microsoft.svg" alt="..." aria-label="Microsoft Logo" /></a>
+                    </div>
+                    <div class="col-md-3 col-sm-6 my-3">
+                        <a href="#!"><img class="img-fluid img-brand d-block mx-auto" src="assets/img/logos/google.svg" alt="..." aria-label="Google Logo" /></a>
+                    </div>
+                    <div class="col-md-3 col-sm-6 my-3">
+                        <a href="#!"><img class="img-fluid img-brand d-block mx-auto" src="assets/img/logos/facebook.svg" alt="..." aria-label="Facebook Logo" /></a>
+                    </div>
+                    <div class="col-md-3 col-sm-6 my-3">
+                        <a href="#!"><img class="img-fluid img-brand d-block mx-auto" src="assets/img/logos/ibm.svg" alt="..." aria-label="IBM Logo" /></a>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <!-- 联系我们 -->
+        <section class="page-section" id="contact">
+    <div class="container">
+        <div class="text-center">
+            <h2 class="section-heading text-uppercase">联系我们</h2>
+            <h3 class="section-subheading text-muted">
+                有问题、合作想法或者建议？欢迎随时联系我们！
+            </h3>
+        </div>
+        <div class="text-center mt-4">
+            <p>📧 邮箱:  <a href="mailto:fastdecoration@exmaple.com">fastdecoration@example.com</a></p>
+            <p>☎️ 电话:  <a href="tel:+8618888888888">+86 188 8888 8888</a></p>
+        </div>
+    </div>
+</section>
+        <!-- Footer-->
+        <footer class="footer py-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 text-lg-start">Copyright &copy; Your Website 2023</div>
+                    <div class="col-lg-4 my-3 my-lg-0">
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a class="link-dark text-decoration-none me-3" href="#!">Privacy Policy</a>
+                        <a class="link-dark text-decoration-none" href="#!">Terms of Use</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Portfolio Modals-->
+        <!-- Portfolio item 1 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="modal-body">
+                                    <!-- Project details-->
+                                    <h2 class="text-uppercase">北欧风客厅</h2>
+                                    <p class="item-intro text-muted">原木白墙，光影流转</p>
+                                    <img class="img-fluid d-block mx-auto" src="assets/img/portfolio/1.png" alt="..." />
+                                    <div class="portfolio-panorama-block">
+                                        <h4 class="portfolio-panorama-title">全景示例预览</h4>
+                                        <p class="portfolio-panorama-tip">拖动画面可自由切换观察方向。</p>
+                                        <div class="panorama-viewer portfolio-panorama-viewer" id="panoramaView-1" data-panorama-src="assets/img/portfolio/panorama_1.jpg"></div>
+                                    </div>
+                                    <p>这是一间北欧风格客厅，白色墙面与大面积落地窗让阳光充盈整个空间，浅木色地板与极简家具搭配，灰蓝抱枕和柔软地毯点缀其间。墙角的绿植和简约装饰画为空间注入自然气息。整个客厅明亮清新，简洁线条与温润色调结合，让人感到舒适、宁静、温馨如春日午后。</p>
+                                    <ul class="list-inline">
+                                        <li>
+                                            <strong>参考关键词：</strong>
+                                            北欧风格、客厅、白色墙面、浅木色地板、原木家具。
+                                        </li>
+                                    </ul>
+
+
+                                    <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                        <i class="fas fa-xmark me-1"></i>
+                                        关闭
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio item 2 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="modal-body">
+                                    <!-- Project details-->
+                                    <h2 class="text-uppercase">Project Name</h2>
+                                    <p class="item-intro text-muted">Lorem ipsum dolor sit amet consectetur.</p>
+                                    <img class="img-fluid d-block mx-auto" src="assets/img/portfolio/2.png" alt="..." />
+                                    <div class="portfolio-panorama-block">
+                                        <h4 class="portfolio-panorama-title">全景示例预览</h4>
+                                        <p class="portfolio-panorama-tip">拖动画面可自由切换观察方向。</p>
+                                        <div class="panorama-viewer portfolio-panorama-viewer" id="panoramaView-2" data-panorama-src="assets/img/portfolio/panorama.jpg"></div>
+                                    </div>
+                                    <p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolorem culpa incidunt minus dignissimos deserunt repellat aperiam quasi sunt officia expedita beatae cupiditate, maiores repudiandae, nostrum, reiciendis facere nemo!</p>
+                                    <ul class="list-inline">
+                                        <li>
+                                            <strong>Client:</strong>
+                                            Explore
+                                        </li>
+                                        <li>
+                                            <strong>Category:</strong>
+                                            Graphic Design
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                        <i class="fas fa-xmark me-1"></i>
+                                        Close Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio item 3 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal3" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="modal-body">
+                                    <!-- Project details-->
+                                    <h2 class="text-uppercase">Project Name</h2>
+                                    <p class="item-intro text-muted">Lorem ipsum dolor sit amet consectetur.</p>
+                                    <img class="img-fluid d-block mx-auto" src="assets/img/portfolio/3.png" alt="..." />
+                                    <div class="portfolio-panorama-block">
+                                        <h4 class="portfolio-panorama-title">全景示例预览</h4>
+                                        <p class="portfolio-panorama-tip">拖动画面可自由切换观察方向。</p>
+                                        <div class="panorama-viewer portfolio-panorama-viewer" id="panoramaView-3" data-panorama-src="assets/img/portfolio/panorama.jpg"></div>
+                                    </div>
+                                    <p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolorem culpa incidunt minus dignissimos deserunt repellat aperiam quasi sunt officia expedita beatae cupiditate, maiores repudiandae, nostrum, reiciendis facere nemo!</p>
+                                    <ul class="list-inline">
+                                        <li>
+                                            <strong>Client:</strong>
+                                            Finish
+                                        </li>
+                                        <li>
+                                            <strong>Category:</strong>
+                                            Identity
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                        <i class="fas fa-xmark me-1"></i>
+                                        Close Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio item 4 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal4" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="modal-body">
+                                    <!-- Project details-->
+                                    <h2 class="text-uppercase">Project Name</h2>
+                                    <p class="item-intro text-muted">Lorem ipsum dolor sit amet consectetur.</p>
+                                    <img class="img-fluid d-block mx-auto" src="assets/img/portfolio/4.jpg" alt="..." />
+                                    <div class="portfolio-panorama-block">
+                                        <h4 class="portfolio-panorama-title">全景示例预览</h4>
+                                        <p class="portfolio-panorama-tip">拖动画面可自由切换观察方向。</p>
+                                        <div class="panorama-viewer portfolio-panorama-viewer" id="panoramaView-4" data-panorama-src="assets/img/portfolio/panorama.jpg"></div>
+                                    </div>
+                                    <p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolorem culpa incidunt minus dignissimos deserunt repellat aperiam quasi sunt officia expedita beatae cupiditate, maiores repudiandae, nostrum, reiciendis facere nemo!</p>
+                                    <ul class="list-inline">
+                                        <li>
+                                            <strong>Client:</strong>
+                                            Lines
+                                        </li>
+                                        <li>
+                                            <strong>Category:</strong>
+                                            Branding
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                        <i class="fas fa-xmark me-1"></i>
+                                        Close Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio item 5 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal5" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="modal-body">
+                                    <!-- Project details-->
+                                    <h2 class="text-uppercase">Project Name</h2>
+                                    <p class="item-intro text-muted">Lorem ipsum dolor sit amet consectetur.</p>
+                                    <img class="img-fluid d-block mx-auto" src="assets/img/portfolio/5.jpg" alt="..." />
+                                    <div class="portfolio-panorama-block">
+                                        <h4 class="portfolio-panorama-title">全景示例预览</h4>
+                                        <p class="portfolio-panorama-tip">拖动画面可自由切换观察方向。</p>
+                                        <div class="panorama-viewer portfolio-panorama-viewer" id="panoramaView-5" data-panorama-src="assets/img/portfolio/panorama.jpg"></div>
+                                    </div>
+                                    <p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolorem culpa incidunt minus dignissimos deserunt repellat aperiam quasi sunt officia expedita beatae cupiditate, maiores repudiandae, nostrum, reiciendis facere nemo!</p>
+                                    <ul class="list-inline">
+                                        <li>
+                                            <strong>Client:</strong>
+                                            Southwest
+                                        </li>
+                                        <li>
+                                            <strong>Category:</strong>
+                                            Website Design
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                        <i class="fas fa-xmark me-1"></i>
+                                        Close Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Portfolio item 6 modal popup-->
+        <div class="portfolio-modal modal fade" id="portfolioModal6" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="close-modal" data-bs-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="modal-body">
+                                    <!-- Project details-->
+                                    <h2 class="text-uppercase">Project Name</h2>
+                                    <p class="item-intro text-muted">Lorem ipsum dolor sit amet consectetur.</p>
+                                    <img class="img-fluid d-block mx-auto" src="assets/img/portfolio/6.jpg" alt="..." />
+                                    <div class="portfolio-panorama-block">
+                                        <h4 class="portfolio-panorama-title">全景示例预览</h4>
+                                        <p class="portfolio-panorama-tip">拖动画面可自由切换观察方向。</p>
+                                        <div class="panorama-viewer portfolio-panorama-viewer" id="panoramaView-6" data-panorama-src="assets/img/portfolio/panorama.jpg"></div>
+                                    </div>
+                                    <p>Use this area to describe your project. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Est blanditiis dolorem culpa incidunt minus dignissimos deserunt repellat aperiam quasi sunt officia expedita beatae cupiditate, maiores repudiandae, nostrum, reiciendis facere nemo!</p>
+                                    <ul class="list-inline">
+                                        <li>
+                                            <strong>Client:</strong>
+                                            Window
+                                        </li>
+                                        <li>
+                                            <strong>Category:</strong>
+                                            Photography
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
+                                        <i class="fas fa-xmark me-1"></i>
+                                        Close Project
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <!-- * *                               SB Forms JS                               * *-->
+        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
+        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+    </body>
+</html>
